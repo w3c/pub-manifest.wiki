@@ -3,17 +3,17 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | @context/language    | package[@xml:lang]           | Global language declaration. |
-| linkedResource/duration | meta[property=media:duration][refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
-| abridged             | --                           | No specific equivalent in the EPUB specification. Could be expressed as meta[property=schema:abridged]. |
-| accessibilityFeature | meta[property= schema:accessibilityFeature] | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
-| accessibilityHazard | meta[property= schema:accessibilityHazard] | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
-| accessibilitySummary | meta[property= schema:accessibilitySummary] | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
-| accessMode | meta[property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
-| accessModeSufficient | meta[property= schema:accessibilityFeature] | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
+| linkedResource/duration | meta[@property=media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
+| abridged             | --                           | No specific equivalent in the EPUB specification. Could be expressed as meta[@property=schema:abridged]. |
+| accessibilityFeature | meta[@property= schema:accessibilityFeature] | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
+| accessibilityHazard | meta[@property= schema:accessibilityHazard] | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
+| accessibilitySummary | meta[@property= schema:accessibilitySummary] | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
+| accessMode | meta[@property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
+| accessModeSufficient | meta[@property= schema:accessibilityFeature] | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
 | creator (author, etc.) | dc:creator, dc:contributor + meta[@role] | Creators of the publication. EPUB "refines" the DC elements to add roles. |
 | datePublished        | dc:date                      | Date the publication was published. |
 | dateModified         | dcterms:modified             | Last modification date of the publication. |
-| duration             | meta[media:duration]         | Total duration of the publication. |
+| duration             | meta[@property= media:duration]         | Total duration of the publication. |
 | inLanguage           | dc:language                  | Language of the publication. |
 | id                   | package[@uid] - dc:identifier| Unique identifier for the publication. |
 | links                | metadata/link                | EPUB does not separate the links from the other publication metadata, but the links themselves. |
