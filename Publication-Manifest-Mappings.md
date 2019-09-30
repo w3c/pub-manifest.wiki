@@ -28,3 +28,4 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | rel=privacy-policy   | --                             | Privacy policy for the publication. EPUB does not have an equivalent in the specification. |
 | resources            | manifest                     | Identifies the resources of the publication. The EPUB manifest is the complete set of resources, while Pub Manifest uses a union of readingOrder and resources. |
 | term/language        | metadata/*[@xml:lang]        | Local language overrides. |
+| url                  | --                           | Address of the publication. EPUB does not have an equivalent in the specification. |
