@@ -10,6 +10,7 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | accessibilitySummary | meta[property= schema:accessibilitySummary] | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
 | accessMode | meta[property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | accessModeSufficient | meta[property= schema:accessibilityFeature] | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
+| creator (author, etc.) | dc:creator, dc:contributor + meta[@role] | Creators of the publication. EPUB "refines" the DC elements to add roles. |
 | datePublished        | dc:date                      | Date the publication was published. |
 | dateModified         | dcterms:modified             | Last modification date of the publication. |
 | duration             | meta[media:duration]         | Total duration of the publication. |
@@ -18,8 +19,12 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | links                | metadata/link                | EPUB does not separate the links from the other publication metadata, but the links themselves. |
 | name                 | dc:title                     | Title of the publication. |
 | readingOrder         | spine                        | Default progression through the content. EPUB uses references to the manifest, while the Package Document uses a list of resources. |
-| readingProgression   | page-progression-direction   | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). || rel=contents         | item/properties=nav          | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| rel=cover            | item/properties=cover-image  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
-| rel=pageList         | item/properties=nav          | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| readingProgression   | page-progression-direction   | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
+| rel=accessibility-report | link[@rel=a11y:certifierReport | Accessibility report for the publication. EPUB use is defined in the Accessibility specification. |
+| rel=contents         | item[@properties=nav]          | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| rel=cover            | item[@properties=cover-image]  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
+| rel=pageList         | item[@properties=nav]          | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| rel=preview          | dc:type=preview                | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
+| rel=privacy-policy   | --                             | Privacy policy for the publication. EPUB does not have an equivalent in the specification. |
 | resources            | manifest                     | Identifies the resources of the publication. The EPUB manifest is the complete set of resources, while Pub Manifest uses a union of readingOrder and resources. |
 | term/language        | metadata/*[@xml:lang]        | Local language overrides. |
