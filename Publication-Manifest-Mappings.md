@@ -2,25 +2,24 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| readingOrder         | spine                        | Default progression through the content. EPUB uses references to the manifest, while the Package Document uses a list of resources. |
-| resources            | manifest                     | Identifies the resources of the publication. The EPUB manifest is the complete set of resources, while Pub Manifest uses a union of readingOrder and resources. |
-| links                | metadata/link                | EPUB does not separate the links from the other publication metadata, but the links themselves 
-| rel=contents         | item/properties=nav          | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| rel=pageList         | item/properties=nav          | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| rel=cover            | item/properties=cover-image  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
 | @context/language    | package[@xml:lang]           | Global language declaration. |
-| term/language        | metadata/*[@xml:lang]        | Local language overrides. |
-| name                 | dc:title                     | Title of the publication. |
-| inLanguage           | dc:language                  | Language of the publication. |
-| id                   | package[@uid] - dc:identifier| Unique identifier for the publication. |
-| duration             | meta[media:duration]         | Total duration of the publication. |
 | linkedResource/duration | meta[property=media:duration][refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
-| datePublished        | dc:date                      | Date the publication was published. |
-| dateModified         | dcterms:modified             | Last modification date of the publication. |
 | abridged             | --                           | No specific equivalent in the EPUB specification. Could be expressed as meta[property=schema:abridged]. |
 | accessibilityFeature | meta[property= schema:accessibilityFeature] | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
-| accessMode | meta[property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | accessibilityHazard | meta[property= schema:accessibilityHazard] | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
 | accessibilitySummary | meta[property= schema:accessibilitySummary] | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
+| accessMode | meta[property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | accessModeSufficient | meta[property= schema:accessibilityFeature] | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
-| readingProgression   | page-progression-direction   | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
+| datePublished        | dc:date                      | Date the publication was published. |
+| dateModified         | dcterms:modified             | Last modification date of the publication. |
+| duration             | meta[media:duration]         | Total duration of the publication. |
+| inLanguage           | dc:language                  | Language of the publication. |
+| id                   | package[@uid] - dc:identifier| Unique identifier for the publication. |
+| links                | metadata/link                | EPUB does not separate the links from the other publication metadata, but the links themselves. |
+| name                 | dc:title                     | Title of the publication. |
+| readingOrder         | spine                        | Default progression through the content. EPUB uses references to the manifest, while the Package Document uses a list of resources. |
+| readingProgression   | page-progression-direction   | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). || rel=contents         | item/properties=nav          | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| rel=cover            | item/properties=cover-image  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
+| rel=pageList         | item/properties=nav          | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| resources            | manifest                     | Identifies the resources of the publication. The EPUB manifest is the complete set of resources, while Pub Manifest uses a union of readingOrder and resources. |
+| term/language        | metadata/*[@xml:lang]        | Local language overrides. |
