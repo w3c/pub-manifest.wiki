@@ -2,7 +2,7 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| @context/language    | package[@xml:lang]           | Global language declaration. |
+| @context/language    | package[@xml:lang]           | Global manifest/package language declaration. |
 | linkedResource/duration | meta[@property= media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 | abridged             | --                           | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:abridged]. |
 | accessibilityFeature | meta[@property= schema:accessibilityFeature] | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
