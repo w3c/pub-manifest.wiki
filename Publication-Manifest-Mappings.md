@@ -18,9 +18,9 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | datePublished        | dc:date                      | Date the publication was published. |
 | dateModified         | dcterms:modified             | Last modification date of the publication. |
 | abridged             | --                           | No specific equivalent in the EPUB specification. Could be expressed as meta[property=schema:abridged]. |
-| accessibilityFeature | meta[property=schema:accessibilityFeature | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
+| accessibilityFeature | meta[property= schema:accessibilityFeature | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
 | accessMode | meta[property=schema:accessMode        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
-| accessibilityHazard | meta[property=schema:accessibilityHazard | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
-| accessibilitySummary | meta[property=schema:accessibilitySummary | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
-| accessModeSufficient | meta[property=schema:accessibilityFeature | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
+| accessibilityHazard | meta[property= schema:accessibilityHazard | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
+| accessibilitySummary | meta[property= schema:accessibilitySummary | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
+| accessModeSufficient | meta[property= schema:accessibilityFeature | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
 | readingProgression   | page-progression-direction   | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
