@@ -17,7 +17,7 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | duration             | meta[@property= media:duration]         | Total duration of the publication. |
 | inLanguage           | dc:language                  | Language of the publication. |
 | id                   | package[@uid] - dc:identifier| Unique identifier for the publication. |
-| links                | metadata/link                | EPUB does not separate the links from the other publication metadata, but the links themselves. |
+| links                | metadata/link                | Linked resources. EPUB does not separate the links from the other publication metadata, but the links themselves. |
 | name                 | dc:title                     | Title of the publication. |
 | readingOrder         | spine                        | Default progression through the content. EPUB uses references to the manifest, while the Package Document uses a list of resources. |
 | readingProgression   | page-progression-direction   | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
