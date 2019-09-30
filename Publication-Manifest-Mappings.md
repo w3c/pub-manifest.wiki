@@ -4,12 +4,13 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 |----------------------|------------------------------|-------------|
 | @context/language    | package[@xml:lang]           | Global language declaration. |
 | linkedResource/duration | meta[@property=media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
-| abridged             | --                           | No specific equivalent in the EPUB specification. Could be expressed as meta[@property=schema:abridged]. |
+| abridged             | --                           | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:abridged]. |
 | accessibilityFeature | meta[@property= schema:accessibilityFeature] | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
 | accessibilityHazard | meta[@property= schema:accessibilityHazard] | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
 | accessibilitySummary | meta[@property= schema:accessibilitySummary] | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
 | accessMode | meta[@property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | accessModeSufficient | meta[@property= schema:accessibilityFeature] | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
+| conformsTo           | dc:type                      | The profile the publication conforms to. |
 | creator (author, etc.) | dc:creator, dc:contributor + meta[@role] | Creators of the publication. EPUB "refines" the DC elements to add roles. |
 | datePublished        | dc:date                      | Date the publication was published. |
 | dateModified         | dcterms:modified             | Last modification date of the publication. |
@@ -25,7 +26,8 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | rel=cover            | item[@properties=cover-image]  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
 | rel=pageList         | item[@properties=nav]          | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
 | rel=preview          | dc:type=preview                | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
-| rel=privacy-policy   | --                             | Privacy policy for the publication. EPUB does not have an equivalent in the specification. |
+| rel=privacy-policy   | --                             | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
 | resources            | manifest                     | Identifies the resources of the publication. The EPUB manifest is the complete set of resources, while Pub Manifest uses a union of readingOrder and resources. |
 | term/language        | metadata/*[@xml:lang]        | Local language overrides. |
-| url                  | --                           | Address of the publication. EPUB does not have an equivalent in the specification. |
+| type                 | --                           | The type of publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=rdf:type]. |
+| url                  | --                           | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
