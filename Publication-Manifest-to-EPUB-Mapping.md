@@ -5,7 +5,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [@context/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package language declaration. |
-| [term/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/*[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-xml-lang) | Local language overrides. |
+| [term/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-xml-lang) | Local language overrides. |
 | [inLanguage](https://w3c.github.io/pub-manifest/#language-and-dir) | [dc:language](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dclanguage) | Language of the publication. |
 
 
@@ -77,5 +77,6 @@ The following table lists features from the EPUB 3 Packages specification that a
 
 | EPUB 3 Feature | Explanation |
 |----------------|-------------|
-| Collections | Collections are like mini-package documents within the package document. Accommodating them would similarly require a manifest-like set of objects, presumable under a collections property. There seems to be limited to no uptake of collections in EPUB, however, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
-| Dublin Core Optional Elements | <p>The following elements do not have a parallel in the Publication Manifest: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
+| [Collections](https://www.w3.org/publishing/epub3/epub-packages.html#sec-collection-elem) | Collections are like mini-package documents within the package document. Accommodating them would similarly require a manifest-like set of objects, presumable under a collections property. There seems to be limited to no uptake of collections in EPUB, however, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
+| [Dublin Core Optional Elements](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcmes-optional-def) | <p>The following elements do not have a parallel in the Publication Manifest: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
+| [Linear content](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-itemref-linear) | The publication manifest does not require non-linear content in the reading order, so does not distinguish it. |
