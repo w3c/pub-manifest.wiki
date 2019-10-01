@@ -28,12 +28,12 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| [rel=accessibility-report](https://w3c.github.io/pub-manifest/#accessibility-report) | link[@rel=a11y:certifierReport | Accessibility report for the publication. EPUB use is defined in the Accessibility specification. |
-| [rel=contents](https://w3c.github.io/pub-manifest/#pub-table-of-contents) | item[@properties=nav] | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| [rel=cover](https://w3c.github.io/pub-manifest/#cover) | item[@properties= cover-image]  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
-| [rel=pageList](https://w3c.github.io/pub-manifest/#page-list) | item[@properties=nav] | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| [rel=preview](https://w3c.github.io/pub-manifest/#preview) | dc:type=preview | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
-| [rel=privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy)   | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
+| [rel= accessibility-report](https://w3c.github.io/pub-manifest/#accessibility-report) | link[@rel=a11y:certifierReport | Accessibility report for the publication. EPUB use is defined in the Accessibility specification. |
+| [rel= contents](https://w3c.github.io/pub-manifest/#pub-table-of-contents) | item[@properties=nav] | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| [rel= cover](https://w3c.github.io/pub-manifest/#cover) | item[@properties= cover-image]  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
+| [rel= pageList](https://w3c.github.io/pub-manifest/#page-list) | item[@properties=nav] | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| [rel= preview](https://w3c.github.io/pub-manifest/#preview) | dc:type=preview | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
+| [rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy)   | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
 
 ## 5. Durations
 
