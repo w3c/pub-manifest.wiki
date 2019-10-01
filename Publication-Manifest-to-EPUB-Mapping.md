@@ -1,4 +1,4 @@
-This document provides a mapping from the Publication Manifest format to EPUB's Package Document.
+This document provides mappings from the Publication Manifest format to EPUB's Package Document.
 
 ## 1. Language Declarations
 
