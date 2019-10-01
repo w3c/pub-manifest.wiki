@@ -3,7 +3,6 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | @context/language    | package[@xml:lang]           | Global manifest/package language declaration. |
-| linkedResource/duration | meta[@property= media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 | abridged             | --                           | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:abridged]. |
 | accessibilityFeature | meta[@property= schema:accessibilityFeature] | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
 | accessibilityHazard | meta[@property= schema:accessibilityHazard] | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
@@ -17,6 +16,7 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | duration             | meta[@property= media:duration]         | Total duration of the publication. |
 | inLanguage           | dc:language                  | Language of the publication. |
 | id                   | package[@uid] - dc:identifier| Unique identifier for the publication. |
+| linkedResource/length | meta[@property= media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 | links                | metadata/link                | Linked resources. EPUB does not separate the links from the other publication metadata, but the links themselves. |
 | name                 | dc:title                     | Title of the publication. |
 | readingOrder         | spine                        | Default progression through the content. EPUB uses references to the manifest, while the Package Document uses a list of resources. |
