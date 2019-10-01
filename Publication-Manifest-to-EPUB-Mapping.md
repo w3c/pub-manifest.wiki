@@ -45,14 +45,20 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [accessMode](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessMode]](http://www.idpf.org/epub/a11y/#confreq-schema-accessMode) | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | [accessModeSufficient](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilityFeature]](http://www.idpf.org/epub/a11y/#confreq-schema-accessModeSufficient) | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
 
-## 6. Durations
+## 6. Fallbacks
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [LinkedResource/alternate](https://w3c.github.io/pub-manifest/#value-linked-resource)  | [item[@fallback]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-item-fallback) | An alternate format representation of a resource. |
+
+## 7. Durations
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [duration](https://w3c.github.io/pub-manifest/#duration) | [meta[@property= media:duration]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-duration) | Total duration of the publication. |
 | [linkedResource/length](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 
-## 7. Publication Metadata
+## 8. Publication Metadata
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -65,12 +71,11 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
 | [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
 
-
-## 8. Additional EPUB Features
+## 9. Additional EPUB Features
 
 The following table lists features from the EPUB 3 Packages specification that are not supported or a key part of the Publication Manifest specification.
 
 | EPUB 3 Feature | Explanation |
 |----------------|-------------|
-| collections | Collections are like mini-package documents within the package document. Accommodating them would similarly require a manifest-like set of objects. There seems to be limited to no uptake of collections in EPUB, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
+| Collections | Collections are like mini-package documents within the package document. Accommodating them would similarly require a manifest-like set of objects, presumable under a collections property. There seems to be limited to no uptake of collections in EPUB, however, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
 | Dublin Core Optional Elements | <p>The following elements do not have a parallel in the Publication Manifest: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
