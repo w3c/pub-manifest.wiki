@@ -35,14 +35,7 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | [rel= preview](https://w3c.github.io/pub-manifest/#preview) | dc:type=preview | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
 | [rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy)   | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
 
-## 5. Durations
-
-| Publication Manifest | EPUB 3 Package Document      | Explanation |
-|----------------------|------------------------------|-------------|
-| [duration](https://w3c.github.io/pub-manifest/#duration) | meta[@property= media:duration] | Total duration of the publication. |
-| [linkedResource/length](https://w3c.github.io/pub-manifest/#value-linked-resource) | meta[@property= media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
-
-## 6. Accessibility
+## 5. Accessibility
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -51,6 +44,13 @@ This document provides a mapping from the Publication Manifest format to EPUB's 
 | [accessibilitySummary](https://w3c.github.io/pub-manifest/#accessibility) | meta[@property= schema:accessibilitySummary] | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
 | [accessMode](https://w3c.github.io/pub-manifest/#accessibility) | meta[@property= schema:accessMode]        | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | [accessModeSufficient](https://w3c.github.io/pub-manifest/#accessibility) | meta[@property= schema:accessibilityFeature] | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
+
+## 6. Durations
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [duration](https://w3c.github.io/pub-manifest/#duration) | meta[@property= media:duration] | Total duration of the publication. |
+| [linkedResource/length](https://w3c.github.io/pub-manifest/#value-linked-resource) | meta[@property= media:duration][@refines=idref] | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 
 ## 7. Publication Metadata
 
