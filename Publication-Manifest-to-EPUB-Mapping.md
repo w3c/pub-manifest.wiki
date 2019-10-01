@@ -64,3 +64,13 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [name](https://w3c.github.io/pub-manifest/#pub-title) | [dc:title](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctitle) | Title of the publication. |
 | [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
 | [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
+
+
+## 8. Additional EPUB Features
+
+The following table lists features from the EPUB 3 Packages specification that are not supported or a key part of the Publication Manifest specification.
+
+| EPUB 3 Feature | Explanation |
+|----------------|-------------|
+| collections | Collections are like mini-package documents within the package document. Accommodating them would similarly require a manifest-like set of objects. There seems to be limited to no uptake of collections in EPUB, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
+| Dublin Core Optional Elements | <p>The following elements do not have a parallel in the Publication Manifest: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
