@@ -28,12 +28,12 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| [rel= accessibility-report](https://w3c.github.io/pub-manifest/#accessibility-report) | [link[@rel=a11y:certifierReport]](http://www.idpf.org/epub/a11y/#sec-conf-reporting) | Accessibility report for the publication. EPUB use is defined in the Accessibility specification. |
-| [rel= contents](https://w3c.github.io/pub-manifest/#pub-table-of-contents) | [item[@properties=nav]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-nav) | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| [rel= cover](https://w3c.github.io/pub-manifest/#cover) | [item[@properties= cover-image]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-cover-image)  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
-| [rel= pageList](https://w3c.github.io/pub-manifest/#page-list) | [item[@properties=nav]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-nav) | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
-| [rel= preview](https://w3c.github.io/pub-manifest/#preview) | [dc:type=preview](http://www.idpf.org/epub/previews/#sec-2.4) | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
-| [rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy) | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
+| [LinkedResource/rel= accessibility-report](https://w3c.github.io/pub-manifest/#accessibility-report) | [link[@rel=a11y:certifierReport]](http://www.idpf.org/epub/a11y/#sec-conf-reporting) | Accessibility report for the publication. EPUB use is defined in the Accessibility specification. |
+| [LinkedResource/rel= contents](https://w3c.github.io/pub-manifest/#pub-table-of-contents) | [item[@properties=nav]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-nav) | Identifies the document containing the table of contents. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| [LinkedResource/rel= cover](https://w3c.github.io/pub-manifest/#cover) | [item[@properties= cover-image]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-cover-image)  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
+| [LinkedResource/rel= pageList](https://w3c.github.io/pub-manifest/#page-list) | [item[@properties=nav]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-nav) | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
+| [LinkedResource/rel= preview](https://w3c.github.io/pub-manifest/#preview) | [dc:type=preview](http://www.idpf.org/epub/previews/#sec-2.4) | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
+| [LinkedResource/rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy) | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
 
 ## 5. Accessibility
 
@@ -56,7 +56,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [duration](https://w3c.github.io/pub-manifest/#duration) | [meta[@property= media:duration]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-duration) | Total duration of the publication. |
-| [linkedResource/length](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
+| [LinkedResource/length](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 
 ## 8. Publication Metadata
 
@@ -76,7 +76,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [@context/{"prefix":}](https://w3c.github.io/pub-manifest/#extensibility-manifest-properties) | [package[@prefix]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-prefix) | Ability to define prefixes to import terms from additional vocabularies |
-| [rel=describedby](https://w3c.github.io/pub-manifest/#extensibility-linked-records) | [link[rel=record]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-linked-records) | Linked metadata records. The "record" relation used by EPUB is not registered with IANA. |
+| [LinkedResource/rel= describedby](https://w3c.github.io/pub-manifest/#extensibility-linked-records) | [link[rel=record]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-linked-records) | Linked metadata records. The "record" relation used by EPUB is not registered with IANA. |
 
 ## 10. Additional EPUB Features
 
