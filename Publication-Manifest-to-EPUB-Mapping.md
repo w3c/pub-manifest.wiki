@@ -71,7 +71,14 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
 | [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
 
-## 9. Additional EPUB Features
+## 9. Extensibility
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [@context/{"prefix":}](https://w3c.github.io/pub-manifest/#extensibility-manifest-properties) | [package[@prefix]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-prefix) | Ability to define prefixes to import terms from additional vocabularies |
+| [rel=describedby](https://w3c.github.io/pub-manifest/#extensibility-linked-records) | [link[rel=record]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-linked-records) |
+
+## 10. Additional EPUB Features
 
 The following table lists features from the EPUB 3 Packages specification that are not supported or a key part of the Publication Manifest specification.
 
