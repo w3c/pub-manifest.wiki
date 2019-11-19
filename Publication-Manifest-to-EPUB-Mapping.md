@@ -1,24 +1,6 @@
 This document provides mappings from the Publication Manifest format to EPUB's Package Document.
 
-## 1. Language and Direction
-
-| Publication Manifest | EPUB 3 Package Document      | Explanation |
-|----------------------|------------------------------|-------------|
-| [@context/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package language declaration. |
-| [term/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-xml-lang) | Local language overrides. |
-| [inLanguage](https://w3c.github.io/pub-manifest/#language-and-dir) | [dc:language](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dclanguage) | Language of the publication. |
-| [@context/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package direction declaration. |
-| [term/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-dir) | Local direction overrides. |
-
-
-## 2. Conformance
-
-| Publication Manifest | EPUB 3 Package Document      | Explanation |
-|----------------------|------------------------------|-------------|
-| [type](https://w3c.github.io/pub-manifest/#publication-types) | (none) | The type of publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=rdf:type]. |
-| [conformsTo](https://w3c.github.io/pub-manifest/#profile-conformance) | [dc:type](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctype) | The profile the publication conforms to. EPUB uses reserved keywords instead of URLs for profiles. |
-
-## 3. Structure
+## 1. Structure
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -28,7 +10,43 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [links](https://w3c.github.io/pub-manifest/#links) | [metadata/link](https://www.w3.org/publishing/epub3/epub-packages.html#sec-link-elem) | Linked resources. EPUB does not separate linked resources from the other publication metadata. |
 | (none) | [collection](https://www.w3.org/publishing/epub3/epub-packages.html#sec-collection-elem) | Collections are like mini-package documents within the package document. Accommodating them would require a manifest-like set of objects, presumably under a collections property. There seems to be limited to no uptake of collections in EPUB, however, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
 
-## 4. Resources
+## 2. Language and Direction
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [@context/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package language declaration. |
+| [term/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-xml-lang) | Local language overrides. |
+| [inLanguage](https://w3c.github.io/pub-manifest/#language-and-dir) | [dc:language](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dclanguage) | Language of the publication. |
+| [@context/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package direction declaration. |
+| [term/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-dir) | Local direction overrides. |
+
+## 3. Identifiers
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [id](https://w3c.github.io/pub-manifest/#canonical-identifier) | [package[@unique-identifier]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-unique-identifier) - [dc:identifier](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcidentifier) | Unique identifier for the publication. |
+| (none) | release identifier | The release identifier technically doesn't exist as a property of the EPUB package document, but is a combination of the unique identifier and last modified date. A similar identifier can be constructed for a publication manifest if the corresponding properties are required by a profile. |
+
+## 4. Conformance
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [type](https://w3c.github.io/pub-manifest/#publication-types) | (none) | The type of publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=rdf:type]. |
+| [conformsTo](https://w3c.github.io/pub-manifest/#profile-conformance) | [dc:type](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctype) | The profile the publication conforms to. EPUB uses reserved keywords instead of URLs for profiles. |
+
+## 5. General Metadata
+
+| Publication Manifest | EPUB 3 Package Document      | Explanation |
+|----------------------|------------------------------|-------------|
+| [abridged](https://w3c.github.io/pub-manifest/#abridged) | (none) | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:abridged]. |
+| [creator (artist, author, etc.)](https://w3c.github.io/pub-manifest/#creators) | [dc:creator](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dccreator), [dc:contributor](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dccontributor) + [meta[@role]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-role) | Creators of the publication. EPUB "refines" the DC elements to add roles. |
+| [datePublished](https://w3c.github.io/pub-manifest/#publication-date)  | [dc:date](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcdate) | Date the publication was published. |
+| [dateModified](https://w3c.github.io/pub-manifest/#last-modification-date) | [dcterms:modified](https://www.w3.org/publishing/epub3/epub-packages.html#last-modified-date) | Last modification date of the publication. |
+| [name](https://w3c.github.io/pub-manifest/#pub-title) | [dc:title](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctitle) | Title of the publication. |
+| [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
+| [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
+
+## 6. Resources
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -39,7 +57,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [LinkedResource/rel= preview](https://w3c.github.io/pub-manifest/#preview) | [dc:type=preview](http://www.idpf.org/epub/previews/#sec-2.4) | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
 | [LinkedResource/rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy) | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
 
-## 5. Accessibility
+## 7. Accessibility
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -49,40 +67,27 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [accessMode](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessMode]](http://www.idpf.org/epub/a11y/#confreq-schema-accessMode) | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | [accessModeSufficient](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilityFeature]](http://www.idpf.org/epub/a11y/#confreq-schema-accessModeSufficient) | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
 
-## 6. Fallbacks
+## 8. Fallbacks
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [LinkedResource/alternate](https://w3c.github.io/pub-manifest/#value-linked-resource)  | [item[@fallback]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-item-fallback) | An alternate format representation of a resource. |
 
-## 7. Durations
+## 9. Durations
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [duration](https://w3c.github.io/pub-manifest/#duration) | [meta[@property= media:duration]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-duration) | Total duration of the publication. |
 | [LinkedResource/duration](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 
-## 8. Publication Metadata
-
-| Publication Manifest | EPUB 3 Package Document      | Explanation |
-|----------------------|------------------------------|-------------|
-| [abridged](https://w3c.github.io/pub-manifest/#abridged) | (none) | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:abridged]. |
-| [creator (artist, author, etc.)](https://w3c.github.io/pub-manifest/#creators) | [dc:creator](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dccreator), [dc:contributor](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dccontributor) + [meta[@role]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-role) | Creators of the publication. EPUB "refines" the DC elements to add roles. |
-| [datePublished](https://w3c.github.io/pub-manifest/#publication-date)  | [dc:date](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcdate) | Date the publication was published. |
-| [dateModified](https://w3c.github.io/pub-manifest/#last-modification-date) | [dcterms:modified](https://www.w3.org/publishing/epub3/epub-packages.html#last-modified-date) | Last modification date of the publication. |
-| [id](https://w3c.github.io/pub-manifest/#canonical-identifier) | [package[@unique-identifier]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-unique-identifier) - [dc:identifier](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcidentifier) | Unique identifier for the publication. |
-| [name](https://w3c.github.io/pub-manifest/#pub-title) | [dc:title](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctitle) | Title of the publication. |
-| [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
-| [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
-
-## 9. Extensibility
+## 10. Extensibility
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [@context/{"prefix":}](https://w3c.github.io/pub-manifest/#extensibility-manifest-properties) | [package[@prefix]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-prefix) | Ability to define prefixes to import terms from additional vocabularies |
 | [LinkedResource/rel= describedby](https://w3c.github.io/pub-manifest/#extensibility-linked-records) | [link[rel=record]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-linked-records) | Linked metadata records. The "record" relation used by EPUB is not registered with IANA. |
 
-## 10. Additional EPUB Features
+## 11. Additional EPUB Features
 
 The following table lists features from the EPUB 3 Packages specification that are not supported or a key part of the Publication Manifest specification.
 
