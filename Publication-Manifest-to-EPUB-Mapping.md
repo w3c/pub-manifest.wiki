@@ -60,7 +60,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [duration](https://w3c.github.io/pub-manifest/#duration) | [meta[@property= media:duration]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-duration) | Total duration of the publication. |
-| [LinkedResource/length](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
+| [LinkedResource/duration](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
 
 ## 8. Publication Metadata
 
