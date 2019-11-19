@@ -1,12 +1,14 @@
 This document provides mappings from the Publication Manifest format to EPUB's Package Document.
 
-## 1. Language Declarations
+## 1. Language and Direction
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [@context/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package language declaration. |
 | [term/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-xml-lang) | Local language overrides. |
 | [inLanguage](https://w3c.github.io/pub-manifest/#language-and-dir) | [dc:language](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dclanguage) | Language of the publication. |
+| [@context/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-global) | [package[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-elem) | Global manifest/package direction declaration. |
+| [term/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-dir) | Local direction overrides. |
 
 
 ## 2. Conformance
