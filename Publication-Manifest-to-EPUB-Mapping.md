@@ -1,4 +1,6 @@
-This document provides mappings from the Publication Manifest format to EPUB's Package Document.
+This document provides mappings between the Publication Manifest format and the EPUB 3 Package Document.
+
+It does not include mappings for legacy or deprecated features of EPUB 3.
 
 ## 1. Structure
 
@@ -90,8 +92,8 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [name](https://w3c.github.io/pub-manifest/#pub-title) | [dc:title](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctitle) | Title of the publication. |
 | [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
 | [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
-| -- | [Dublin Core Optional Elements](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcmes-optional-def) | <p>The following elements are not explicitly defined in the Publication Manifest specification: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
-
+| `dc:*` | [Dublin Core Optional Elements](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcmes-optional-def) | <p>The following elements are not explicitly defined in the Publication Manifest specification: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
+| n/a | [meta[@scheme]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-scheme) | The scheme attribute was created for EPUB to identify where code values (e.g., subjects, creators) are defined. Whether and how this would be represented in a publication manifest needs investigation. |
 
 ### 4.2 Metadata Association
 
@@ -120,5 +122,5 @@ The same is true for the [general properties](https://www.w3.org/publishing/epub
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| [@context/{"prefix":}](https://w3c.github.io/pub-manifest/#extensibility-manifest-properties) | [package[@prefix]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-prefix) | Ability to define prefixes to import terms from additional vocabularies |
+| [@context/{"prefix": "url"}](https://w3c.github.io/pub-manifest/#extensibility-manifest-properties) | [package[@prefix]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-prefix) | Ability to define prefixes to import terms from additional vocabularies. EPUB uses a single attribute with whitespace-separated prefix/url definitions, whereas in a publication manifest each prefix is separately defined in the context. |
 | [LinkedResource/rel= describedby](https://w3c.github.io/pub-manifest/#extensibility-linked-records) | [link[rel=record]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-linked-records) | Linked metadata records. The "record" relation used by EPUB is not registered with IANA. |
