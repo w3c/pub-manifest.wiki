@@ -1,5 +1,3 @@
-#  EPUB Mapping
-
 This document provides mappings from the Publication Manifest format to EPUB's Package Document.
 
 ## 1. Structure
@@ -15,7 +13,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 
 ## 2. Publication Information
 
-## 2.1 Language and Direction
+### 2.1 Language and Direction
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -24,7 +22,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [term/language](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@xml:lang]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-xml-lang) | Local language overrides. |
 | [term/direction](https://w3c.github.io/pub-manifest/#manifest-lang-dir-local) | [metadata/meta[@dir]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-dir) | Local direction overrides. |
 
-## 2.2 Identifiers
+### 2.2 Identifiers
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
@@ -32,7 +30,7 @@ This document provides mappings from the Publication Manifest format to EPUB's P
 | [dateModified](https://w3c.github.io/pub-manifest/#last-modification-date) + [id](https://w3c.github.io/pub-manifest/#canonical-identifier) | [release identifier](https://www.w3.org/publishing/epub3/epub-packages.html#sec-metadata-elem-identifiers-pid) | The release identifier technically doesn't exist as a property of the EPUB package document, but is a combination of the unique identifier and last modified date. A similar identifier can be constructed for a publication manifest if the corresponding properties are required by a profile. |
 | n/a | [package/@version](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-package-version) | The version number is static across major versions of EPUB so it isn't necessary to replicate or store in the manifest. |
 
-## 2.3 Conformance
+### 2.3 Conformance
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
