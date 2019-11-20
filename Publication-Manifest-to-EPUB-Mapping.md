@@ -35,7 +35,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| [type](https://w3c.github.io/pub-manifest/#publication-types) | (none) | The type of publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=rdf:type]. |
+| [type](https://w3c.github.io/pub-manifest/#publication-types) | `meta[@property=rdf:type]` | The type of publication. EPUB does not have an equivalent in the specification, but can be expressed as an `rdf:type` property. |
 | [conformsTo](https://w3c.github.io/pub-manifest/#profile-conformance) | [dc:type](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctype) | The profile the publication conforms to. EPUB uses reserved keywords instead of URLs for profiles. |
 
 
@@ -61,7 +61,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| (none) | [Linear Content](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-itemref-linear) | The publication manifest does not require non-linear content in the reading order, so does not distinguish it. |
+| n/a | [Linear Content](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-itemref-linear) | The publication manifest does not require non-linear content in the reading order, so does not distinguish it. |
 
 
 ### 3.3 Relations
@@ -73,7 +73,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 | [LinkedResource/rel= cover](https://w3c.github.io/pub-manifest/#cover) | [item[@properties= cover-image]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-cover-image)  | EPUB only identifies cover images. Pub Manifest allows any resource to be identified as the cover. |
 | [LinkedResource/rel= pageList](https://w3c.github.io/pub-manifest/#page-list) | [item[@properties=nav]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-nav) | Identifies the document containing the page list. EPUB requires all navigation aids in the navigation document, so does not uniquely identify the resources within it. |
 | [LinkedResource/rel= preview](https://w3c.github.io/pub-manifest/#preview) | [dc:type=preview](http://www.idpf.org/epub/previews/#sec-2.4) | A preview for the publication. EPUB use is defined in the Previews specification. EPUB defines entire publications as previews and also embeds previews using collections. |
-| [LinkedResource/rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy) | (none) | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed as link[rel=privacy-policy] once registered. |
+| [LinkedResource/rel= privacy-policy](https://w3c.github.io/pub-manifest/#privacy-policy) | `link[@rel=privacy-policy]` | Privacy policy for the publication. EPUB does not have an equivalent in the specification, but could be expressed using a `link` once registered. |
 
 
 ## 4. Metadata
@@ -82,7 +82,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
-| [abridged](https://w3c.github.io/pub-manifest/#abridged) | (none) | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:abridged]. |
+| [abridged](https://w3c.github.io/pub-manifest/#abridged) | `meta[@property=schema:abridged]` | Whether the publication is abridged. EPUB does not have an equivalent in the specification, but can be expressed as `schema:abridged` property. |
 | [creators (artist, author, etc.)](https://w3c.github.io/pub-manifest/#creators) | [dc:creator](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dccreator), [dc:contributor](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dccontributor) + [meta[@role]](https://www.w3.org/publishing/epub3/epub-packages.html#sec-role) | Creators of the publication. EPUB "refines" the DC elements to add roles. |
 | [datePublished](https://w3c.github.io/pub-manifest/#publication-date)  | [dc:date](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcdate) | Date the publication was published. |
 | [dateModified](https://w3c.github.io/pub-manifest/#last-modification-date) | [dcterms:modified](https://www.w3.org/publishing/epub3/epub-packages.html#last-modified-date) | Last modification date of the publication. |
@@ -90,7 +90,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 | [inLanguage](https://w3c.github.io/pub-manifest/#language-and-dir) | [dc:language](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dclanguage) | Language of the publication. |
 | [name](https://w3c.github.io/pub-manifest/#pub-title) | [dc:title](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctitle) | Title of the publication. |
 | [readingProgression](https://w3c.github.io/pub-manifest/#reading-progression-direction) | [spine[@page-progression-direction]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-spine-page-progression-direction) | The content flow direction. EPUB's use is more specifically tied to the expected rendering (e.g., page loading for fixed layouts). |
-| [url](https://w3c.github.io/pub-manifest/#address)  | (none) | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as meta[@property=schema:url]. |
+| [url](https://w3c.github.io/pub-manifest/#address)  | `meta[@property=schema:url]` | Address of the publication. EPUB does not have an equivalent in the specification, but can be expressed as `schema:url` property. |
 | `dc:*` | [Dublin Core Optional Elements](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dcmes-optional-def) | <p>The following elements are not explicitly defined in the Publication Manifest specification: coverage, description, subject, format, relation, rights, source and subject.</p> <p>All of these can be included in a manifest, however, as the dc prefix is part of the initial context.</p> |
 | n/a | [meta[@scheme]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-scheme) | The scheme attribute was created for EPUB to identify where code values (e.g., subjects, creators) are defined. Whether and how this would be represented in a publication manifest needs investigation. |
 
