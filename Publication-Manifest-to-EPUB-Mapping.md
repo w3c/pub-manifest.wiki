@@ -1,5 +1,3 @@
-#  EPUB Mapping
-
 This document provides mappings from the Publication Manifest format to EPUB's Package Document.
 
 ## 1. Structure
@@ -94,18 +92,6 @@ The same is true for the [general properties](https://www.w3.org/publishing/epub
 ## 8. Accessibility Metadata
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
-[Fixed Layout Metadata](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-metadata-fxl) | No profiles yet that prove a need for fixed layouts to be universally handled in the Publication Manifest specification. |
-
-
-## 9. Accessibility Metadata
-
-| Publication Manifest | EPUB 3 Package Document      | Explanation |
-[Fixed Layout Metadata](https://www.w3.org/publishing/epub3/epub-packages.html#sec-package-metadata-fxl) | No profiles yet that prove a need for fixed layouts to be universally handled in the Publication Manifest specification. |
-
-
-## 10. Accessibility Metadata
-
-| Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [accessibilityFeature](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilityFeature]](http://www.idpf.org/epub/a11y/#confreq-schema-accessibilityFeature) | Accessibility features of the publication. EPUB use is defined in the Accessibility specification. |
 | [accessibilityHazard](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilityHazard]](http://www.idpf.org/epub/a11y/#confreq-schema-accessibilityHazard) | Potential hazards from the content. EPUB use is defined in the Accessibility specification. |
@@ -114,7 +100,7 @@ The same is true for the [general properties](https://www.w3.org/publishing/epub
 | [accessModeSufficient](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilityFeature]](http://www.idpf.org/epub/a11y/#confreq-schema-accessModeSufficient) | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
 
 
-## 11. Extensibility
+## 9. Extensibility
 
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
