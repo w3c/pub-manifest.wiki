@@ -10,8 +10,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 | [resources](https://w3c.github.io/pub-manifest/#resource-list) | [manifest](https://www.w3.org/publishing/epub3/epub-packages.html#sec-manifest-elem) | Identifies the resources of the publication. The EPUB manifest is the complete set of resources, while Pub Manifest uses a union of readingOrder and resources. |
 | n/a | [metadata](https://www.w3.org/publishing/epub3/epub-packages.html#elemdef-opf-metadata) | The publication manifest does not use a special grouping for metadata -- all terms other than the readingOrder and resources are the equivalent of the EPUB metadata. |
 | [links](https://w3c.github.io/pub-manifest/#links) | [metadata/link](https://www.w3.org/publishing/epub3/epub-packages.html#sec-link-elem) | Linked resources. EPUB does not separate linked resources from the other publication metadata. |
-| (none
-) | [collection](https://www.w3.org/publishing/epub3/epub-packages.html#sec-collection-elem) | Collections are like mini-package documents within the package document. Accommodating them would require a manifest-like set of objects, presumably under a collections property. There seems to be limited to no uptake of collections in EPUB, however, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
+| (none) | [collection](https://www.w3.org/publishing/epub3/epub-packages.html#sec-collection-elem) | Collections are like mini-package documents within the package document. Accommodating them would require a manifest-like set of objects, presumably under a collections property. There seems to be limited to no uptake of collections in EPUB, however, despite a few specifications that use them (e.g., previews, indexes and dictionaries). |
 
 ## 2. Publication Information
 
