@@ -36,7 +36,7 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 | Publication Manifest | EPUB 3 Package Document      | Explanation |
 |----------------------|------------------------------|-------------|
 | [type](https://w3c.github.io/pub-manifest/#publication-types) | `meta[@property=rdf:type]` | The type of publication. EPUB does not have an equivalent in the specification, but can be expressed as an `rdf:type` property. |
-| [conformsTo](https://w3c.github.io/pub-manifest/#profile-conformance) | [dc:type](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctype) | The profile the publication conforms to. EPUB uses reserved keywords instead of URLs for profiles. |
+| [conformsTo](https://w3c.github.io/pub-manifest/#profile-conformance) | [dc:type](https://www.w3.org/publishing/epub3/epub-packages.html#sec-opf-dctype) | The profile the publication conforms to. EPUB uses reserved keywords instead of URLs for profiles, so these properties are not perfectly compatible. |
 
 
 ## 3. Resources
@@ -52,9 +52,9 @@ It does not include mappings for legacy or deprecated features of EPUB 3.
 | [LinkedResource/description](https://w3c.github.io/pub-manifest/#linkedresource-description) | (none) | The ability to provide an accessible description of resources is lacking in EPUB. |
 | [LinkedResource/rel](https://w3c.github.io/pub-manifest/#linkedresource-rel) | [item[@properties]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-properties), [link[@properties]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-properties) and [link[@rel]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-link-rel) | The properties attribute is used in EPUB to identify characteristics of a resource but it is not an exact fit with link relations. The link element in EPUB includes a rel attribute, which is more directly equivalent, but link cannot be used for publication resources. |
 | [LinkedResource/integrity](https://w3c.github.io/pub-manifest/#linkedresource-integrity) | [META-INF/signatures.xml](https://www.w3.org/publishing/epub3/epub-ocf.html#sec-container-metainf-signatures.xml) | Signing of resources is done in the signatures.xml file in EPUB, not in the package document. |
-| [LinkedResource/duration](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) | Duration of a resource. EPUB uses meta tags to associated a duration with a resource, whereas Pub Manifest can express the duration directly with the resource. |
+| [LinkedResource/duration](https://w3c.github.io/pub-manifest/#value-linked-resource) | [meta[@property= media:duration][@refines=idref]](https://www.w3.org/publishing/epub3/epub-mediaoverlays.html#sec-package-metadata) -> SMIL | Duration of a resource. EPUB only allows durations to be associated with SMIL files. |
 | [LinkedResource/alternate](https://w3c.github.io/pub-manifest/#value-linked-resource) | [item[@fallback]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-item-fallback) | An alternate format representation of a resource. |
-| [LinkedResource/alternate](https://w3c.github.io/pub-manifest/#value-linked-resource) | [item[@media-overlay]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-item-media-overlay) | Comparison of media synchronization to be reviewed when Synchronized Media document is completed. |
+| -- | [item[@media-overlay]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-item-media-overlay) | How media synchronization compares to EPUB cannot be determined until the Synchronized Media document is completed. |
 | n/a | [item[@id]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-id) and [link[@id]](https://www.w3.org/publishing/epub3/epub-packages.html#attrdef-id) | Resources in the publication manifest are not referenced by identifier, so an identifier attribute is not included. The manifest could be extended for compatibility purposes, if needed. |
 
 ### 3.2 Importance
