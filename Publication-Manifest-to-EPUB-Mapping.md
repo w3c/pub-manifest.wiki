@@ -115,6 +115,8 @@ The same is true for the [general properties](https://www.w3.org/publishing/epub
 | [accessibilitySummary](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilitySummary]](http://www.idpf.org/epub/a11y/#confreq-schema-accessibilitySummary) | Human-readable summary of the accessibility. EPUB use is defined in the Accessibility specification. |
 | [accessMode](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessMode]](http://www.idpf.org/epub/a11y/#confreq-schema-accessMode) | Access modes of the content. EPUB use is defined in the Accessibility specification. |
 | [accessModeSufficient](https://w3c.github.io/pub-manifest/#accessibility) | [meta[@property= schema:accessibilityFeature]](http://www.idpf.org/epub/a11y/#confreq-schema-accessModeSufficient) | Sufficient set(s) of access modes that allow consumption of the content. EPUB use is defined in the Accessibility specification. |
+| accessibilityAPI | [meta[@property= schema:accessibilityFeature]](http://www.idpf.org/epub/a11y/#confreq-schema-accessibilityAPI) | The accessibilityAPI property is optional metadata not typically recommended anymore. It can be expressed in Publication Manifest using the corresponding schema.org property, but is not a part of the specification. |
+| accessibilityControl | [meta[@property= schema:accessibilityControl]](http://www.idpf.org/epub/a11y/#confreq-schema-accessibilityControl) | The accessibilityControl property is optional metadata not typically recommended anymore. It can be expressed in Publication Manifest using the corresponding schema.org property, but is not a part of the specification. |
 
 
 ## 5. Extensibility
